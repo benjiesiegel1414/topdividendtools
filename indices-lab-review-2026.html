@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9929351005136304"
+     crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLEK3HKD84"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VLEK3HKD84');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>Indices Lab Review 2026: Custom Index Builder, Backtester and ETF Overlap Checker</title>
+    <meta name="description" content="Indices Lab review: build a custom index of stocks and ETFs, backtest it, check ETF overlap, replay real crashes and track it live. Free plan, $19 and $39 plans, 30-day free trial. Sponsored.">
+    <link rel="canonical" href="https://topdividendtools.com/indices-lab-review-2026">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Indices Lab Review 2026: Custom Index Builder, Backtester and ETF Overlap Checker">
+    <meta property="og:description" content="Indices Lab review: build a custom index of stocks and ETFs, backtest it, check ETF overlap, replay real crashes and track it live. Free plan, $19 and $39 plans, 30-day free trial. Sponsored.">
+    <meta property="og:image" content="https://topdividendtools.com/images/indiceslab/indices-lab-og.jpg">
+    <meta property="og:url" content="https://topdividendtools.com/indices-lab-review-2026">
+    <meta property="og:type" content="article">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-22T14:00:00-05:00">
+
+    <!-- Twitter/X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Indices Lab Review 2026: Custom Index Builder, Backtester and ETF Overlap Checker">
+    <meta name="twitter:description" content="Indices Lab review: build a custom index of stocks and ETFs, backtest it, check ETF overlap, replay real crashes and track it live. Free plan, $19 and $39 plans, 30-day free trial. Sponsored.">
+    <meta name="twitter:image" content="https://topdividendtools.com/images/indiceslab/indices-lab-og.jpg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Indices Lab Review 2026: Custom Index Builder, Backtester and ETF Overlap Checker", "description": "Indices Lab review: build a custom index of stocks and ETFs, backtest it, check ETF overlap, replay real crashes and track it live. Free plan, $19 and $39 plans, 30-day free trial. Sponsored.", "image": "https://topdividendtools.com/images/indiceslab/indices-lab-og.jpg", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Benjie"}, "publisher": {"@type": "Organization", "name": "TopDividendTools.com", "url": "https://topdividendtools.com"}, "mainEntityOfPage": "https://topdividendtools.com/indices-lab-review-2026"}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Indices Lab free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Explorer plan is free with no card: one index of up to 15 holdings, a 10-year performance dashboard, a 10-year future simulation and live tracking with alerts. Our readers get a 30-day free trial of the Investor plan."}}, {"@type": "Question", "name": "How much does Indices Lab cost?", "acceptedAnswer": {"@type": "Answer", "text": "Investor is $19/month and Portfolio Manager is $39/month. There is also a free Explorer plan."}}, {"@type": "Question", "name": "Can Indices Lab check ETF overlap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It shows how many companies two ETFs (or your own index) share and how much of the weight overlaps."}}, {"@type": "Question", "name": "Does Indices Lab connect to my broker or place trades?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a read-only research and education tool. It never places trades, connects to a broker or moves money."}}]}</script>
+    
+
+    <style>
+        :root {
+            --green: #152514;
+            --green-dark: #0d1a0f;
+            --gold: #FFD700;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #f8f9fa;
+        }
+        header {
+            background: #1a3224;
+            padding: 20px 20px 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,.3);
+            background-image: url('https://www.transparenttextures.com/patterns/noise.png');
+            background-blend-mode: overlay;
+            position: relative;
+        }
+        .site-logo {
+            max-width: 420px;
+            width: 92%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .advertise-btn, .submit-btn {
+            position: absolute;
+            top: 32px;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,.5);
+            transition: all .25s ease;
+        }
+        .advertise-btn {
+            left: 16px;
+            background: #2323FF;
+            color: white;
+        }
+        .advertise-btn:hover {
+            background: #3a3aff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(35,35,255,.6);
+        }
+        .submit-btn {
+            right: 16px;
+            background: var(--gold);
+            color: #000;
+        }
+        .submit-btn:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,215,0,.6);
+        }
+        .content {
+            max-width: 920px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: var(--green);
+            font-size: 2.5rem;
+            margin: 30px 0 10px;
+            text-align: center;
+            font-weight: 900;
+        }
+        h2 {
+            color: var(--green-dark);
+            font-size: 2rem;
+            margin: 45px 0 15px;
+        }
+        h3 {
+            color: var(--green);
+            font-size: 1.6rem;
+            margin: 35px 0 12px;
+        }
+        p {
+            font-size: 1.1rem;
+            margin: 18px 0;
+        }
+        a {
+            color: var(--green);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        a:hover {
+            color: var(--green-dark);
+        }
+        ul, ol {
+            padding-left: 26px;
+            margin: 18px 0;
+        }
+        li {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(21,37,20,0.4);
+        }
+        .btn:hover {
+            background: var(--green-dark);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(21,37,20,0.6);
+        }
+        .gold-btn {
+            background: var(--gold);
+            color: #000;
+        }
+        .gold-btn:hover {
+            background: #ffed4e;
+            color: #000;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        th {
+            background: var(--green);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .table-scroll { overflow-x: auto; }
+        .faq {
+            margin: 40px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .example-box {
+            background: #f1f8f2;
+            border-left: 5px solid var(--green);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 28px 0;
+        }
+        .example-box p { margin: 8px 0; }
+        /* sponsor */
+        .banner { margin: 28px auto 8px; text-align: center; max-width: 900px; }
+        .banner a { display: inline-block; }
+        .banner img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+        .banner small { display: block; margin-top: 6px; color: #666; font-size: .8rem; font-weight: 700; }
+        .banner .prospectus { display: block; margin-top: 4px; padding: 0 14px; font-weight: 400; line-height: 1.45; overflow-wrap: anywhere; }
+        .banner .prospectus a { color: inherit; text-decoration: underline; font-weight: 400; }
+        /* PRO promo */
+        .pro-promo {
+            background: #fffbe6;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 28px 0;
+        }
+        .pro-promo p { margin: 6px 0; font-size: 1.02rem; }
+        .pro-cta {
+            background: var(--green);
+            color: #fff;
+            border-radius: 12px;
+            padding: 30px 28px;
+            margin: 44px 0;
+            text-align: center;
+        }
+        .pro-cta h2 { color: #fff; margin: 0 0 10px; font-size: 1.7rem; }
+        .pro-cta p { color: #e6efe6; margin: 10px 0; }
+        .pro-cta ul { text-align: left; display: inline-block; margin: 6px auto 4px; color: #fff; }
+        .pro-cta .btn { margin-top: 14px; }
+        .related {
+            margin: 40px 0;
+            padding: 20px 24px;
+            border: 1px solid #e3e8e3;
+            border-radius: 10px;
+        }
+        .related h2 { font-size: 1.5rem; margin: 0 0 10px; }
+        .related li { margin-bottom: 8px; }
+        .disclaimer { font-size: .92rem; color: #555; border-top: 1px solid #eee; padding: 18px 0 30px; }
+        footer {
+            margin-top: 60px;
+            padding: 50px 20px;
+            background: #fff;
+            text-align: center;
+            border-top: 6px solid var(--green);
+        }
+        footer a {
+            color: var(--green);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--green);
+            margin: 30px 0;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            h3 { font-size: 1.3rem; }
+            .advertise-btn, .submit-btn { top: 28px; padding: 7px 13px; font-size: 0.78rem; }
+            header { padding-top: 65px; }
+        }
+    
+        .sponsor-note { background:#f4f7f4; border:1px solid #dfe8df; border-radius:8px; padding:12px 16px; font-size:.95rem; color:#333; margin:0 0 24px; }
+        .deal-box { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:linear-gradient(135deg,#152514,#1f3d2b); color:#fff; border:3px dashed var(--gold); border-radius:14px; padding:22px 26px; margin:24px 0 30px; }
+        .deal-left { flex:1 1 380px; }
+        .deal-lbl { text-transform:uppercase; letter-spacing:1.5px; font-size:.8rem; font-weight:800; color:var(--gold); }
+        .deal-code { font-size:2.3rem; font-weight:900; letter-spacing:2px; margin:2px 0; }
+        .deal-box p { color:#dfeadf; margin:6px 0 0; font-size:1rem; }
+        .deal-box .btn { margin:0; }
+        figure.shot { margin:28px 0; }
+        figure.shot img { width:100%; height:auto; display:block; border-radius:12px; border:1px solid #e3e8e3; box-shadow:0 8px 28px rgba(0,0,0,.10); }
+        figure.shot figcaption { font-size:.92rem; color:#555; margin-top:10px; text-align:center; }
+        .pc-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:20px 0; }
+        .pc { border-radius:10px; padding:4px 20px 8px; }
+        .pc h3 { margin-top:16px; }
+        .pros { background:#f1f8f2; border:1px solid #cfe5d3; }
+        .cons { background:#fff6f4; border:1px solid #f3d6cf; }
+        .content { padding:0 32px 10px; }
+        @media (max-width:768px){ .pc-grid{grid-template-columns:1fr;} .content{padding:0 18px 10px;} .deal-code{font-size:1.8rem;} }
+    
+        /* ===== shared site header ===== */
+        header.tdt-hdr { background: #152514; background-image: none; border-bottom: 3px solid #FFD700; padding: 0; margin: 0; text-align: left; position: relative; z-index: 60; box-shadow: none; cursor: default; width: 100%; font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+        .tdt-hdr .tdt-in { max-width: 1240px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+        .tdt-hdr .tdt-logo { display: block; line-height: 0; }
+        .tdt-hdr .tdt-logo img { display: block; height: 46px; width: auto; max-width: none; margin: 0; }
+        .tdt-hdr nav { display: flex; gap: 22px; flex-wrap: wrap; margin: 0; padding: 0; }
+        .tdt-hdr nav a { color: #c9d8ce !important; text-decoration: none !important; font-weight: 600; font-size: 14px; }
+        .tdt-hdr nav a:hover, .tdt-hdr nav a.on { color: #fff !important; }
+        .tdt-hdr .tdt-act { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+        .tdt-hdr .tdt-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none !important; transition: transform .15s; position: static; box-shadow: none; }
+        .tdt-hdr .tdt-btn:hover { transform: translateY(-1px); }
+        .tdt-hdr .tdt-gold { background: #FFD700; color: #101c14 !important; font-weight: 800; }
+        .tdt-hdr .tdt-ghost { color: #fff !important; border: 1px solid #3b5a46; background: transparent; }
+        @media (max-width: 760px) { .tdt-hdr nav { order: 3; width: 100%; gap: 16px; } .tdt-hdr .tdt-logo img { height: 38px; } .tdt-hdr .tdt-in { gap: 14px; } }
+    </style>
+</head>
+<body>
+
+<header class="tdt-hdr">
+    <div class="tdt-in">
+        <a href="/" class="tdt-logo"><img src="https://topdividendtools.com/TopDividennn.png" alt="TopDividendTools.com"></a>
+        <nav aria-label="Main">
+            <a href="/">Browse</a>
+            <a href="/#categories">Categories</a>
+            <a href="/blog#guides">Guides</a>
+            <a href="/blog">Blog</a>
+            <a href="/about">About</a>
+        </nav>
+        <div class="tdt-act">
+            <a href="/advertise" class="tdt-btn tdt-ghost">Advertise</a>
+            <a href="/submit-tool" class="tdt-btn tdt-gold">Submit a Tool</a>
+        </div>
+    </div>
+</header>
+
+<div class="banner">
+    <a href="https://lsfunds.com/etfs/ovl" target="_blank" rel="noopener" onclick="if(typeof gtag!=='undefined')gtag('event','sponsor_click',{source:'blog_post_top'})">
+        <img src="https://topdividendtools.com/OVL%20new%20display%20ad%202.png" alt="Sponsor Banner">
+    </a>
+    <small>Sponsored by</small>
+    <small class="prospectus">Read carefully before investing. Prospectus: <a href="https://lsfunds.com/hubfs/Regulatory/Prospectus.pdf?hsLang=en" target="_blank" rel="noopener">https://lsfunds.com/hubfs/Regulatory/Prospectus.pdf?hsLang=en</a></small>
+</div>
+
+<div class="content">
+
+    <h1>Indices Lab Review 2026: Custom Index Builder, Backtester and ETF Overlap Checker</h1>
+
+    <p style="text-align:center; color:#555; font-size:1.1rem; margin-bottom:24px;">By Benjie • Published December 22, 2026 • <a href="https://topdividendtools.com">TopDividendTools.com</a></p>
+
+    <div class="sponsor-note"><strong>Sponsored post.</strong> Indices Lab paid for this post, and links to Indices Lab are tracked partner links. Every opinion below is my own. Not financial advice.</div>
+
+    <div class="deal-box">
+        <div class="deal-left">
+            <div class="deal-lbl">Reader offer</div>
+            <div class="deal-code">30 DAYS FREE</div>
+            <p>Start on the free plan, or get a 30-day free trial of the Investor plan with our link.</p>
+        </div>
+        <a href="https://indiceslab.com/r/devoteddividend" class="btn gold-btn" target="_blank" rel="sponsored noopener">Try Indices Lab free →</a>
+    </div>
+
+    <p><strong>Quick verdict: Indices Lab is one of the easiest ways I've seen to test a portfolio idea before you buy it.</strong> Build a custom basket of stocks and ETFs, backtest it against the market, check ETF overlap and replay it through real crashes, all in one web app with a genuinely useful free plan.</p>
+    <p>If you want to see it in action with a real dividend ETF basket, I also wrote a step-by-step guide on <a href="https://topdividendetfs.com/build-your-own-dividend-index-indices-lab">how to build your own dividend ETF index on TopDividendETFs.com</a>.</p>
+
+    <h2>Indices Lab at a Glance</h2>
+    <div class="table-scroll">
+    <table>
+        <tr><th>What it is</th><th>Indices Lab</th></tr>
+        <tr><td>Best for</td><td>Investors who want to build and test their own index or ETF mix</td></tr>
+        <tr><td>Pricing</td><td>Free plan; Investor $19/month; Portfolio Manager $39/month</td></tr>
+        <tr><td>Reader offer</td><td>30-day free trial of the Investor plan with <a href="https://indiceslab.com/r/devoteddividend" target="_blank" rel="sponsored noopener">our link</a></td></tr>
+        <tr><td>Platform</td><td>Web</td></tr>
+        <tr><td>Data</td><td>Stock screener with 7,000+ stocks plus a separate ETF screener; about 30,000 stocks and ETFs (US, Canada, UK and seven European markets) can go in a basket</td></tr>
+        <tr><td>Places trades?</td><td>No. Read-only research tool; it never trades or moves money</td></tr>
+    </table>
+    </div>
+
+    <h2>What Is Indices Lab?</h2>
+    <p>Indices Lab is a web app built around three steps: <strong>build it, test it, track it</strong>. You pick the companies or ETFs, set the weights, and see how that basket would have performed. Then you save it and follow it live. It sits somewhere between a backtester and a portfolio planner, and it's aimed at self-directed investors who like to make their own rules.</p>
+    <figure class="shot">
+        <a href="https://indiceslab.com/r/devoteddividend" target="_blank" rel="sponsored noopener"><img src="/images/indiceslab/indices-lab-screener.jpg" alt="Indices Lab stock screener filtering stocks by sector, size, returns, volatility and drawdown" loading="lazy"></a>
+        <figcaption>The built-in stock screener: filter over 7,000 stocks by sector, size, returns, volatility and drawdown, then add them to your basket in one click.</figcaption>
+    </figure>
+
+    <h2>Key Features</h2>
+    <ul>
+        <li><strong>Custom index builder.</strong> Start from scratch, by ticker or sector, or load an existing ETF's holdings and tweak it.</li>
+        <li><strong>Backtesting.</strong> Return, risk and worst drawdown compared with the market, plus each holding's contribution.</li>
+        <li><strong>Future simulations.</strong> 10,000 simulated scenarios to show a realistic range of outcomes.</li>
+        <li><strong>Rule-based indexes.</strong> Let a rule pick and re-pick your holdings on a schedule, like "the strongest funds from my list, every month."</li>
+        <li><strong>Factor exposure.</strong> See what's really driving your returns, and whether a cheaper ETF would give you the same exposure.</li>
+        <li><strong>ETF overlap checker.</strong> See how many companies and how much weight two funds (or your index) share.</li>
+        <li><strong>Crash replays.</strong> Run today's basket through the dot-com crash, 2008, Covid and the 2022 rate shock.</li>
+        <li><strong>Costs and taxes.</strong> Add broker fees and taxes on gains and dividends to see what you would have kept.</li>
+        <li><strong>Live tracking.</strong> Locked starting prices, benchmark tracking, and alerts for weight drift and rebalancing.</li>
+    </ul>
+    <figure class="shot">
+        <a href="https://indiceslab.com/r/devoteddividend" target="_blank" rel="sponsored noopener"><img src="/images/indiceslab/indices-lab-future.jpg" alt="Indices Lab future simulation showing best, middle and worst outcomes across 10,000 paths" loading="lazy"></a>
+        <figcaption>The future simulation runs 10,000 possible paths for your basket and shows the best, middle and worst outcomes in today's money.</figcaption>
+    </figure>
+
+    <h2>Indices Lab Pricing</h2>
+    <div class="table-scroll">
+    <table>
+        <tr><th>Plan</th><th>Price</th><th>What you get</th></tr>
+        <tr><td>Explorer</td><td>Free</td><td>1 index, up to 15 holdings, 10-year dashboard, 10-year simulation, live tracking and alerts</td></tr>
+        <tr><td>Investor</td><td>$19/month</td><td>Up to 50 holdings and 5 live indexes, full history, costs and taxes, monthly investing, rule-based indexes, factor analysis, the optimizer and overlap checks, simulations up to 70 years and all four crash replays</td></tr>
+        <tr><td>Portfolio Manager</td><td>$39/month</td><td>Unlimited indexes, all optimizer goals, branded PDF reports</td></tr>
+    </table>
+    </div>
+
+    <h2>Pros and Cons</h2>
+    <p><strong>Pros</strong></p>
+    <ul>
+        <li>Free plan that's actually usable, with no card required</li>
+        <li>Can start from a real ETF instead of a blank page</li>
+        <li>Crash replays, rule-based indexes and overlap checks are rare at this price</li>
+        <li>Costs and taxes included in the paid plan</li>
+        <li>Read-only: it can never trade or move your money</li>
+    </ul>
+    <p><strong>Cons</strong></p>
+    <ul>
+        <li>No broker sync, so you enter holdings yourself</li>
+        <li>Backtests are hypothetical and can't predict the future</li>
+        <li>Bigger indexes and the optimizer need a paid plan</li>
+    </ul>
+
+    <h2>Who Should Use It?</h2>
+    <p>Indices Lab is a great fit if you're deciding between a few ETFs, thinking about building a custom dividend or income basket, or want to know whether your current mix is as diversified as it looks. If you mainly want to log dividends from your brokerage account, pair it with a dividend tracker from <a href="https://topdividendtools.com">our directory</a>.</p>
+
+    <h2>Final Verdict</h2>
+    <p>For investors who want to test an idea before risking real money, Indices Lab is an easy recommendation. Start on the free plan, and if you want more holdings, costs and taxes or the optimizer, our readers get a 30-day free trial of the Investor plan.</p>
+
+    <p style="text-align:center; margin:30px 0;">
+        <a href="https://indiceslab.com/r/devoteddividend" class="btn gold-btn" target="_blank" rel="sponsored noopener">Try Indices Lab free →</a>
+    </p>
+
+    <div class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <h3>Is Indices Lab free?</h3>
+        <p>Yes. The Explorer plan is free with no card: one index of up to 15 holdings, a 10-year performance dashboard, a 10-year future simulation and live tracking with alerts. Our readers get a 30-day free trial of the Investor plan.</p>
+        <h3>How much does Indices Lab cost?</h3>
+        <p>Investor is $19/month and Portfolio Manager is $39/month. There is also a free Explorer plan.</p>
+        <h3>Can Indices Lab check ETF overlap?</h3>
+        <p>Yes. It shows how many companies two ETFs (or your own index) share and how much of the weight overlaps.</p>
+        <h3>Does Indices Lab connect to my broker or place trades?</h3>
+        <p>No. It is a read-only research and education tool. It never places trades, connects to a broker or moves money.</p>
+    </div>
+
+    <div class="related">
+        <h2>Related Posts</h2>
+        <ul>
+            <li><a href="https://topdividendetfs.com/build-your-own-dividend-index-indices-lab">How to Build Your Own Dividend ETF Index with Indices Lab</a></li>
+            <li><a href="/best-etf-comparison-tools-2026">Best ETF Comparison Tools 2026</a></li>
+            <li><a href="/sharesight-alternatives-2026">Sharesight Alternatives 2026</a></li>
+            <li><a href="/best-dividend-portfolio-tracker-2026">Best Dividend Portfolio Tracker 2026</a></li>
+        </ul>
+    </div>
+
+    <p style="text-align:center; margin:40px 0;">
+        <a href="https://topdividendtools.com" class="btn">Explore All Dividend Tools &amp; Calculators →</a>
+    </p>
+
+    <p class="disclaimer"><strong>Sponsored disclosure:</strong> This post is sponsored by Indices Lab Technologies, and TopDividendTools.com was paid to publish it. Links to Indices Lab are tracked partner links. Screenshots were taken inside Indices Lab in December 2026. Features and pricing were checked on indiceslab.com in December 2026 and may change. Backtests and simulations are hypothetical and past performance does not predict future results. Nothing here is financial advice.</p>
+
+
+</div>
+
+
+<div class="banner">
+    <a href="https://lsfunds.com/etfs/ovl" target="_blank" rel="noopener" onclick="if(typeof gtag!=='undefined')gtag('event','sponsor_click',{source:'blog_post_bottom'})">
+        <img src="https://topdividendtools.com/OVL%20new%20display%20ad%202.png" alt="Sponsor Banner">
+    </a>
+    <small>Sponsored by</small>
+    <small class="prospectus">Read carefully before investing. Prospectus: <a href="https://lsfunds.com/hubfs/Regulatory/Prospectus.pdf?hsLang=en" target="_blank" rel="noopener">https://lsfunds.com/hubfs/Regulatory/Prospectus.pdf?hsLang=en</a></small>
+</div>
+
+<footer class="footer">
+    <p>
+        <a href="https://topdividendetfs.com" target="_blank">👉 Top Dividend ETFs 👈</a> |
+        Contact: <a href="mailto:Business@topdividendETFs.com">Business@topdividendETFs.com</a> |
+        <a href="/about">About</a> |
+        <a href="/contact">Contact</a> |
+        <a href="/terms">Terms of Use</a> |
+        <a href="/privacy">Privacy Policy</a>
+    </p>
+    <div class="tagline">The #1 Resource for Dividend Investors</div>
+
+    <p style="font-size: 0.85rem; color: #666; margin: 16px auto 0; max-width: 800px; line-height: 1.4; text-align: center;">
+        TopDividendTools.com may contain affiliate links. These are provided at no extra cost to you and help support the site if you make a purchase through them. Thank you for your support! This content is for educational and entertainment purposes only and is not financial advice.
+    </p>
+
+    <!-- Cool Blog button -->
+    <a href="/blog" style="display: inline-block; background: #152514; color: white; font-weight: bold; font-size: 1.05rem; padding: 12px 28px; border-radius: 12px; text-decoration: none; box-shadow: 0 4px 12px rgba(21,37,20,0.5); transition: all 0.3s ease; margin: 20px 0;" onmouseover="this.style.background='#0d1a0f'; this.style.transform='translateY(-3px)';" onmouseout="this.style.background='#152514'; this.style.transform='translateY(0)';">Blog</a>
+</footer>
+
+</body>
+</html>
