@@ -319,8 +319,14 @@ const NEW_SITES = [
   {name:'PhotonicsETFs', prop:'557085792'},
   {name:'WellingtonList', prop:'557170838', network:false},
   {name:'AlpharettaList', prop:'561787667', network:false},
-  {name:'RobotETFs', prop:'563094995', network:false},
-  {name:'AutomotiveCondos', prop:'563081179', network:false}
+  {name:'RobotETFs', prop:'563094995'},
+  {name:'TopSpaceETFs', prop:'541653306'},
+  {name:'EveryStockTool', prop:'571383364'},
+  {name:'AutomotiveCondos', prop:'563081179', network:false},
+  {name:'WhatToBuildAI', prop:'571392141', network:false},
+  {name:'DelrayList', prop:'571814451', network:false},
+  {name:'CarmelList', prop:'571797021', network:false},
+  {name:'JohnsCreekList', prop:'571794614', network:false}
 ];
 // Sites taken off the dashboard (also cleared from saved config)
 const REMOVED_PROPS = []; // PhotonicsETFs is back on (Nov 2026)
@@ -330,6 +336,8 @@ NEW_SITES.forEach(n=>{
   if(!ex) cfg.sites.push({...n});
   else if(n.network===false && ex.network===undefined) ex.network=false;
 });
+// Dec 2026: RobotETFs is a finance site, so it now counts in the network totals (one-time switch)
+if(!cfg.robotInNet){ const r = cfg.sites.find(s=>String(s.prop)==='563094995'); if(r) delete r.network; cfg.robotInNet = 1; }
 if(cfg.clientId) localStorage.setItem(LS_KEY, JSON.stringify(cfg));
 const inNetwork = s => s.network!==false;
 let accessToken = null;
